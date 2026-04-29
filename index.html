@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImVhNmYwY2RiYTEyYmRkMmU2NTE3MjQ1NmMxNjViYWQ0MTQzMWQxYjIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNjgwNzk4MDMzMDIxNTg0NzQ3MyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2QzZTcxZTIzMDRhZWQ5YzJfaW5kZXguaHRtbC03NzYifSwiZXhwIjoxNzc3NDE5ODAyLCJpYXQiOjE3Nzc0MTYyMDIsImFsZyI6IlJTMjU2In0.RbbRAiPTf0E8W1UnQ7tWePxfJ9vqgtKdQZgzZXkZ914hsxjaIjoZKGjQ5RYXjJeJ442GoVru_CQHa-n21E1h7FPmC4eRLuVcdp2MadOY9ijppHpvg3P-Jej5dF1rQk2yWurKCXjxZTENNoYGXLvl-msTyxdki5wTDf4cOUgKohjV77zYF8ZsziZ0tFAb_BeNu-usqnppcQORzS95bnTV43kuM7madlKF88tZ7gbgRIltm8Ghq2tFew9Z_4klsSwL9kTN7ARA84AmeOPNPJ-y5YB_ulW3p17Z5jw6zRj_htn_vVP6mSNWcpRg7tBndYmaXsC-eayDMuXFzUgwc-IwNw","c_d3e71e2304aed9c2_index.html-776")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);const f={type:"send",data:new Uint8Array(a)};let g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){const f=new MessageChannel;t=f.port1;const g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}const c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";let l=0,t=null,r=null,q=[];const F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{let a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});const I=function(){let a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{const g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);const C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");const E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{const k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Simple Tutor - Neon AI Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Quicksand:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #030712; /* Deepest gray/black */
+            color: #f3f4f6;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        h1, h2, h3, .heading-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* --- Beautiful Special Effects (Ambient Glow) --- */
+        .ambient-glow {
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: float 20s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .glow-cyan {
+            background: #06b6d4; /* Neon cyan */
+            top: -10%;
+            left: -10%;
+        }
+        .glow-purple {
+            background: #9333ea; /* Neon purple */
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+        .glow-pink {
+            background: #e11d48; /* Neon pink/rose */
+            top: 40%;
+            left: 30%;
+            width: 30vw;
+            height: 30vw;
+            opacity: 0.2;
+            animation-duration: 25s;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, -5%) scale(0.9); }
+        }
+        
+        /* --- Glassmorphism Panels --- */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255,255,255,0.02);
+        }
+
+        /* --- Neon Buttons & Hover Effects --- */
+        .neon-border { transition: all 0.3s ease; }
+        .neon-border:hover {
+            box-shadow: 0 0 15px currentColor;
+            transform: translateY(-2px);
+        }
+        
+        .option-btn { transition: all 0.3s ease-in-out; border-color: rgba(255,255,255,0.1); }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            background-color: rgba(31, 41, 55, 0.95);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            border-color: rgba(139, 92, 246, 0.8);
+        }
+        
+        .correct-answer { background-color: #10b981 !important; color: white !important; border-color: #059669 !important; box-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important; }
+        .wrong-answer { background-color: #e11d48 !important; color: white !important; border-color: #9f1239 !important; box-shadow: 0 0 20px rgba(225, 29, 72, 0.5) !important;}
+        
+        .ai-loading { display: inline-block; animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; text-shadow: 0 0 15px currentColor; } 50% { opacity: .5; text-shadow: none; } }
+
+        .menu-card {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+        .menu-card:hover {
+            background: rgba(55, 65, 81, 0.8);
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 15px rgba(6, 182, 212, 0.3);
+            border-color: rgba(6, 182, 212, 0.5);
+            cursor: pointer;
+        }
+
+        /* --- Механика Sentence Builder --- */
+        .word-chip {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            user-select: none;
+        }
+        .word-chip:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        /* --- Механика Flashcards --- */
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 300px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        .flashcard-front {
+            background: rgba(17, 24, 39, 0.9);
+            border: 2px solid rgba(168, 85, 247, 0.6);
+            box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+        .flashcard-back {
+            background: rgba(6, 182, 212, 0.15);
+            border: 2px solid rgba(6, 182, 212, 0.8);
+            box-shadow: inset 0 0 30px rgba(6, 182, 212, 0.3), 0 0 20px rgba(6, 182, 212, 0.2);
+            transform: rotateY(180deg);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.5); }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.flex{display:flex}.grid{display:grid}.hidden{display:none}.max-h-\[95vh\]{max-height:95vh}.min-h-16{min-height:4rem}.min-h-\[700px\]{min-height:700px}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212 / var(--tw-border-opacity, 1))}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/50{border-color:rgb(6 182 212 / 0.5)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-gray-500{--tw-border-opacity:1;border-color:rgb(107 114 128 / var(--tw-border-opacity, 1))}.border-gray-700\/50{border-color:rgb(55 65 81 / 0.5)}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.border-purple-500\/40{border-color:rgb(168 85 247 / 0.4)}.border-purple-500\/50{border-color:rgb(168 85 247 / 0.5)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-600\/20{background-color:rgb(8 145 178 / 0.2)}.bg-cyan-900\/40{background-color:rgb(22 78 99 / 0.4)}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-gray-500\/10{background-color:rgb(107 114 128 / 0.1)}.bg-gray-800\/50{background-color:rgb(31 41 55 / 0.5)}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-gray-900\/60{background-color:rgb(17 24 39 / 0.6)}.bg-gray-900\/80{background-color:rgb(17 24 39 / 0.8)}.bg-gray-950\/80{background-color:rgb(3 7 18 / 0.8)}.bg-purple-600\/20{background-color:rgb(147 51 234 / 0.2)}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-500\/10{--tw-gradient-from:rgb(168 85 247 / 0.1) var(--tw-gradient-from-position);--tw-gradient-to:rgb(168 85 247 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-cyan-500\/10{--tw-gradient-to:rgb(6 182 212 / 0.1) var(--tw-gradient-to-position)}.to-purple-500{--tw-gradient-to:#a855f7 var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-normal{font-weight:400}.font-semibold{font-weight:600}.font-medium{font-weight:500}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-\[0_0_10px_rgba\(168\2c 85\2c 247\2c 0\.2\)\]{--tw-shadow:0 0 10px rgba(168,85,247,0.2);--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(6\2c 182\2c 212\2c 0\.3\)\]{--tw-shadow:0 0 15px rgba(6,182,212,0.3);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(16\2c 185\2c 129\2c 0\.1\)\]{--tw-shadow:0 0 20px rgba(16,185,129,0.1);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(245\2c 158\2c 11\2c 0\.1\)\]{--tw-shadow:0 0 20px rgba(245,158,11,0.1);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(6\2c 182\2c 212\2c 0\.15\)\]{--tw-shadow:0 0 20px rgba(6,182,212,0.15);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(6\2c 182\2c 212\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(6,182,212,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(6\2c 182\2c 212\2c 0\.4\)\]{--tw-shadow:0 0 20px rgba(6,182,212,0.4);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_25px_rgba\(168\2c 85\2c 247\2c 0\.15\)\]{--tw-shadow:0 0 25px rgba(168,85,247,0.15);--tw-shadow-colored:0 0 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-\[0_0_20px_rgba\(255\2c 255\2c 255\2c 0\.3\)\]{--tw-drop-shadow:drop-shadow(0 0 20px rgba(255,255,255,0.3));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_5px_rgba\(6\2c 182\2c 212\2c 0\.5\)\]{--tw-drop-shadow:drop-shadow(0 0 5px rgba(6,182,212,0.5));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-sm{--tw-drop-shadow:drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_10px_rgba\(255\2c 255\2c 255\2c 0\.2\)\]{--tw-drop-shadow:drop-shadow(0 0 10px rgba(255,255,255,0.2));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-cyan-500\/20:hover{background-color:rgb(6 182 212 / 0.2)}.hover\:bg-cyan-600\/40:hover{background-color:rgb(8 145 178 / 0.4)}.hover\:bg-cyan-900\/60:hover{background-color:rgb(22 78 99 / 0.6)}.hover\:bg-emerald-500\/20:hover{background-color:rgb(16 185 129 / 0.2)}.hover\:bg-gray-500\/20:hover{background-color:rgb(107 114 128 / 0.2)}.hover\:bg-purple-600\/40:hover{background-color:rgb(147 51 234 / 0.4)}.hover\:bg-rose-500\/20:hover{background-color:rgb(244 63 94 / 0.2)}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-cyan-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(34 211 238 / var(--tw-ring-opacity, 1))}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-10{padding:2.5rem}.md\:p-6{padding:1.5rem}.md\:p-8{padding:2rem}.md\:text-left{text-align:left}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex items-center justify-center p-2 md:p-6 font-sans text-gray-200">
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="ambient-glow glow-cyan"></div>
+    <div class="ambient-glow glow-purple"></div>
+    <div class="ambient-glow glow-pink"></div>
+
+    <div class="glass-panel w-full max-w-6xl rounded-[2rem] p-5 md:p-10 relative overflow-hidden flex flex-col min-h-[700px] max-h-[95vh] overflow-y-auto z-10">
+        
+        <!-- Шапка -->
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 border-b border-gray-700/50 pb-5 shrink-0">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 drop-shadow-sm text-center md:text-left heading-font tracking-tight">Present Simple Tutor</h1>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="downloadApp()" class="text-emerald-400 border border-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-2.5 rounded-xl font-bold neon-border flex items-center gap-2 shadow-sm text-sm md:text-base">
+                    📥 Скачать
+                </button>
+                <button onclick="showTheory()" class="text-cyan-400 border border-cyan-500 bg-cyan-500/10 hover:bg-cyan-500/20 px-4 py-2.5 rounded-xl font-bold neon-border flex items-center gap-2 shadow-sm text-sm md:text-base">
+                    📖 Теория
+                </button>
+                <button onclick="resetProgress()" class="text-rose-400 border border-rose-500 bg-rose-500/10 hover:bg-rose-500/20 px-4 py-2.5 rounded-xl font-bold neon-border flex items-center gap-2 shadow-sm text-sm md:text-base">
+                    🔄 Сброс
+                </button>
+                <button onclick="showMainMenu()" class="text-gray-300 border border-gray-500 bg-gray-500/10 hover:bg-gray-500/20 px-4 py-2.5 rounded-xl font-bold neon-border flex items-center gap-2 shadow-sm text-sm md:text-base">
+                    🏠 В меню
+                </button>
+            </div>
+        </div>
+
+        <!-- ГЛАВНОЕ МЕНЮ -->
+        <div id="main-menu" class="flex flex-col flex-grow">
+            
+            <div class="flex flex-col items-center justify-center mb-8 gap-4">
+                <div id="resume-container" class="w-full max-w-md hidden">
+                    <button onclick="resumeProgress()" class="w-full text-cyan-300 border-2 border-cyan-400 bg-cyan-900/40 hover:bg-cyan-900/60 px-6 py-4 rounded-2xl font-bold text-xl neon-border shadow-[0_0_20px_rgba(6,182,212,0.3)] flex items-center justify-center gap-3 animate-pulse heading-font">
+                        ▶️ Продолжить тренировку
+                    </button>
+                </div>
+            </div>
+
+            <!-- ИИ Конструктор -->
+            <div class="bg-gray-900/60 border border-purple-500/40 rounded-3xl p-6 md:p-8 mb-10 shadow-[0_0_25px_rgba(168,85,247,0.15)] text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-cyan-500/10 pointer-events-none"></div>
+                <h3 class="text-2xl font-bold text-white mb-2 heading-font relative z-10">Скучно? Создай свою тему!</h3>
+                <p class="text-gray-300 mb-6 text-sm md:text-base relative z-10">Наш ИИ сгенерирует для тебя уникальные вопросы по Present Simple. Введи любую тему (например: "Гарри Поттер", "Космос", "Пицца").</p>
+                <div class="flex flex-col md:flex-row gap-3 max-w-2xl mx-auto relative z-10">
+                    <input type="text" id="custom-topic" placeholder="Моя любимая тема..." class="flex-grow bg-gray-950/80 border border-purple-500/50 rounded-xl px-5 py-3 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors shadow-inner">
+                    <button id="custom-generate-btn" onclick="generateCustomQuiz()" class="text-purple-300 border border-purple-500 bg-purple-600/20 hover:bg-purple-600/40 px-6 py-3 rounded-xl font-bold neon-border flex items-center justify-center gap-2 whitespace-nowrap">
+                        ✨ Создать тренировку
+                    </button>
+                </div>
+                <div id="custom-quiz-error" class="text-rose-400 text-sm mt-3 hidden relative z-10"></div>
+            </div>
+            
+            <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-8 heading-font drop-shadow-md">Выберите упражнение</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pb-8" id="menu-grid"><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">⚖️</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">1. Распредели по группам</h3>
+                    <p class="text-gray-400 text-sm font-medium">A (без -s) или B (+s/+es)</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">2. Выбери форму</h3>
+                    <p class="text-gray-400 text-sm font-medium">Выбери правильный глагол</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">3. Вставь глагол (без -s)</h3>
+                    <p class="text-gray-400 text-sm font-medium">Подбери подходящий глагол</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">4. Вставь глагол (с -s)</h3>
+                    <p class="text-gray-400 text-sm font-medium">Подбери глагол с окончанием</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">5. Соедини половинки</h3>
+                    <p class="text-gray-400 text-sm font-medium">Подбери верное продолжение</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">🗂️</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">6. Переделай с HE</h3>
+                    <p class="text-gray-400 text-sm font-medium">Флешкарточки: переверни и проверь</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">🗂️</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">7. Переделай с THEY</h3>
+                    <p class="text-gray-400 text-sm font-medium">Флешкарточки: переверни и проверь</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">8. Найди и исправь ошибку</h3>
+                    <p class="text-gray-400 text-sm font-medium">Выбери правильный вариант</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">9. Подбери подлежащее</h3>
+                    <p class="text-gray-400 text-sm font-medium">Кто выполняет действие?</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">10. Добавь -s, -es или ничего</h3>
+                    <p class="text-gray-400 text-sm font-medium">Выбери верное окончание</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">11. Один или много?</h3>
+                    <p class="text-gray-400 text-sm font-medium">Животные</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">12. Семья</h3>
+                    <p class="text-gray-400 text-sm font-medium">Один человек или несколько?</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">🧩</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">13. Собери предложение</h3>
+                    <p class="text-gray-400 text-sm font-medium">Конструктор (Sentence Builder)</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">14. Два пропуска</h3>
+                    <p class="text-gray-400 text-sm font-medium">Подбери верную пару</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">⚖️</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">15. Верно / Неверно (Yes/No)</h3>
+                    <p class="text-gray-400 text-sm font-medium">Правильно ли построено?</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">16. Мини-ситуации</h3>
+                    <p class="text-gray-400 text-sm font-medium">Подставь глагол в текст</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">17. Выбери верное (с эмодзи)</h3>
+                    <p class="text-gray-400 text-sm font-medium">Какое предложение без ошибки?</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">18. Want to / wants to</h3>
+                    <p class="text-gray-400 text-sm font-medium">Хотеть что-то сделать</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">19. Найди НЕПРАВИЛЬНОЕ</h3>
+                    <p class="text-gray-400 text-sm font-medium">Какое предложение с ошибкой?</p>
+                </div><div class="menu-card rounded-3xl p-6 flex flex-col">
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">📝</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">20. Финальный микс</h3>
+                    <p class="text-gray-400 text-sm font-medium">Смешанное упражнение</p>
+                </div></div>
+        </div>
+
+        <!-- ТЕОРИЯ (Справочник) -->
+        <div id="theory-screen" class="hidden flex-col flex-grow">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 text-center mb-8 heading-font">📖 Правило: Present Simple</h2>
+            
+            <!-- Суть времени и маркеры -->
+            <div class="bg-gray-800/50 border border-cyan-500/30 p-6 rounded-3xl mb-8 shadow-lg">
+                <h3 class="text-2xl font-bold text-cyan-400 mb-3 heading-font">Когда используется Present Simple?</h3>
+                <p class="text-lg text-gray-200 leading-relaxed mb-5">
+                    Мы используем это время, когда действие выполняется <b>регулярно, обычно или вообще по жизни</b> (а не прямо в данный момент). Это наши привычки, расписание и факты.
+                </p>
+                <h4 class="text-xl font-bold text-purple-400 mb-3 heading-font">Слова-маркеры (подсказки):</h4>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">always <span class="text-gray-400 font-normal ml-1">— всегда</span></span>
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">often <span class="text-gray-400 font-normal ml-1">— часто</span></span>
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">usually <span class="text-gray-400 font-normal ml-1">— обычно</span></span>
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">sometimes <span class="text-gray-400 font-normal ml-1">— иногда</span></span>
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">never <span class="text-gray-400 font-normal ml-1">— никогда</span></span>
+                    <span class="bg-gray-900 border border-purple-500/40 px-4 py-2 rounded-xl text-purple-200 font-semibold shadow-[0_0_10px_rgba(168,85,247,0.2)]">every day <span class="text-gray-400 font-normal ml-1">— каждый день</span></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Блок 1 -->
+                <div class="bg-gray-800/50 border border-emerald-500/40 p-6 rounded-3xl shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+                    <h3 class="text-2xl font-bold text-emerald-400 mb-4 heading-font">Без окончания (-s)</h3>
+                    <p class="text-gray-300 mb-4">Если действие делают:</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-900 border border-emerald-500/30 px-3 py-1 rounded-lg text-emerald-100 font-bold">I (я)</span>
+                        <span class="bg-gray-900 border border-emerald-500/30 px-3 py-1 rounded-lg text-emerald-100 font-bold">You (ты/вы)</span>
+                        <span class="bg-gray-900 border border-emerald-500/30 px-3 py-1 rounded-lg text-emerald-100 font-bold">We (мы)</span>
+                        <span class="bg-gray-900 border border-emerald-500/30 px-3 py-1 rounded-lg text-emerald-100 font-bold">They (они)</span>
+                    </div>
+                    <p class="text-gray-300 mb-2">Глагол остается чистым:</p>
+                    <ul class="text-lg font-semibold text-white space-y-2">
+                        <li>I <span class="text-emerald-400 glow-text">run</span> fast.</li>
+                        <li>They <span class="text-emerald-400 glow-text">read</span> a book.</li>
+                        <li>My parents <span class="text-emerald-400 glow-text">cook</span>. (они)</li>
+                    </ul>
+                </div>
+                
+                <!-- Блок 2 -->
+                <div class="bg-gray-800/50 border border-amber-500/40 p-6 rounded-3xl shadow-[0_0_20px_rgba(245,158,11,0.1)]">
+                    <h3 class="text-2xl font-bold text-amber-400 mb-4 heading-font">Добавляем +S / +ES</h3>
+                    <p class="text-gray-300 mb-4">Если действие делает:</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-900 border border-amber-500/30 px-3 py-1 rounded-lg text-amber-100 font-bold">He (он)</span>
+                        <span class="bg-gray-900 border border-amber-500/30 px-3 py-1 rounded-lg text-amber-100 font-bold">She (она)</span>
+                        <span class="bg-gray-900 border border-amber-500/30 px-3 py-1 rounded-lg text-amber-100 font-bold">It (оно/животное)</span>
+                    </div>
+                    <p class="text-gray-300 mb-2">К глаголу прилипает -s (или -es):</p>
+                    <ul class="text-lg font-semibold text-white space-y-2">
+                        <li>He <span class="text-amber-400 glow-text">runs</span> fast.</li>
+                        <li>She <span class="text-amber-400 glow-text">reads</span> a book.</li>
+                        <li>The frog <span class="text-amber-400 glow-text">jumps</span>. (оно/животное)</li>
+                        <li>My father <span class="text-amber-400 glow-text">washes</span> the car.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex justify-center mt-auto pb-6">
+                <button onclick="showMainMenu()" class="text-cyan-300 border-2 border-cyan-500 bg-cyan-600/20 hover:bg-cyan-600/40 px-10 py-4 rounded-2xl font-bold text-xl neon-border shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                    Понятно! К упражнениям
+                </button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН ВИКТОРИНЫ -->
+        <div id="quiz-screen" class="hidden flex-col flex-grow">
+            <div class="flex justify-between items-center mb-8 text-white font-bold drop-shadow-sm shrink-0 border-b border-gray-700/50 pb-5">
+                <div class="text-left">
+                    <div id="progress-text" class="text-xl heading-font text-cyan-400 drop-shadow-[0_0_5px_rgba(6,182,212,0.5)]">Вопрос 1 из 12</div>
+                    <div id="score-container" class="text-base text-gray-400 font-semibold mt-1">Очки: <span id="score-text" class="text-purple-300">0</span></div>
+                </div>
+            </div>
+
+            <!-- Контейнер для динамического контента -->
+            <div id="dynamic-quiz-content" class="w-full flex-grow flex flex-col items-center justify-start"></div>
+
+            <div id="ai-explanation" class="bg-gray-900/80 border border-cyan-500/50 text-cyan-100 text-sm md:text-lg rounded-2xl p-6 mb-8 mt-4 w-full shadow-[0_0_20px_rgba(6,182,212,0.15)] shrink-0 hidden"></div>
+
+            <div id="action-area" class="min-h-16 flex flex-wrap items-center justify-center gap-4 shrink-0 pb-6 mt-auto"></div>
+        </div>
+
+        <!-- ЭКРАН РЕЗУЛЬТАТОВ -->
+        <div id="result-screen" class="hidden flex-col items-center justify-center flex-grow text-center text-white drop-shadow-md py-10">
+            <div class="text-7xl mb-6 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] animate-bounce">🎉</div>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 heading-font text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Отлично!</h2>
+            <p class="text-2xl mb-10 text-gray-300 font-semibold">Упражнение пройдено.</p>
+            <button onclick="showMainMenu()" class="text-cyan-300 border-2 border-cyan-500 bg-cyan-600/20 hover:bg-cyan-600/40 px-10 py-5 rounded-2xl font-bold text-xl neon-border shadow-[0_0_20px_rgba(6,182,212,0.4)] heading-font">
+                К списку упражнений
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const apiKey = ""; 
+
+        // База данных 20 упражнений
+        const db = {
+            ex1: {
+                title: "1. Распредели по группам", desc: "A (без -s) или B (+s/+es)", type: "binary",
+                prompt: "Почему в предложении '{q}' глагол имеет/не имеет окончание -s?",
+                options: ["Группа A (I/You/We/They)", "Группа B (He/She/It)"],
+                items: [
+                    { q: "I read a book.", correct: 0 }, { q: "He reads a book.", correct: 1 },
+                    { q: "We swim well.", correct: 0 }, { q: "She swims well.", correct: 1 },
+                    { q: "They run fast.", correct: 0 }, { q: "The rabbit runs fast.", correct: 1 },
+                    { q: "You draw a circle.", correct: 0 }, { q: "The girl draws a circle.", correct: 1 },
+                    { q: "My parents cook rice.", correct: 0 }, { q: "My mother cooks rice.", correct: 1 },
+                    { q: "Children jump high.", correct: 0 }, { q: "The frog jumps high.", correct: 1 }
+                ]
+            },
+            ex2: {
+                title: "2. Выбери форму", desc: "Выбери правильный глагол", type: "quiz",
+                prompt: "Объясни грамматику: почему '{correct}' правильно в '{q}'?",
+                items: [
+                    { q: "I ___ fast.", options: ["run", "runs"], correct: "run" },
+                    { q: "He ___ fast.", options: ["run", "runs"], correct: "runs" },
+                    { q: "We ___ well.", options: ["sing", "sings"], correct: "sing" },
+                    { q: "She ___ well.", options: ["sing", "sings"], correct: "sings" },
+                    { q: "They ___ together.", options: ["swim", "swims"], correct: "swim" },
+                    { q: "The fish ___ well.", options: ["swim", "swims"], correct: "swims" },
+                    { q: "You ___ a book.", options: ["read", "reads"], correct: "read" },
+                    { q: "My brother ___ a book.", options: ["read", "reads"], correct: "reads" },
+                    { q: "Children ___ high.", options: ["jump", "jumps"], correct: "jump" },
+                    { q: "The frog ___ high.", options: ["jump", "jumps"], correct: "jumps" },
+                    { q: "My parents ___ rice.", options: ["cook", "cooks"], correct: "cook" },
+                    { q: "My mother ___ rice.", options: ["cook", "cooks"], correct: "cooks" }
+                ]
+            },
+            ex3: {
+                title: "3. Вставь глагол (без -s)", desc: "Подбери подходящий глагол", type: "quiz",
+                prompt: "Переведи: '{q}'. Почему мы не добавили -s?",
+                items: [
+                    { q: "I ___ a book.", options: ["read", "cook", "jump"], correct: "read" },
+                    { q: "You ___ a bike.", options: ["ride", "sleep", "listen"], correct: "ride" },
+                    { q: "We ___ fast.", options: ["run", "read", "drink"], correct: "run" },
+                    { q: "They ___ well.", options: ["sing", "draw", "swim"], correct: "sing" },
+                    { q: "I ___ in the pool.", options: ["swim", "jump", "cook"], correct: "swim" },
+                    { q: "You ___ a circle.", options: ["draw", "listen", "run"], correct: "draw" },
+                    { q: "We ___ rice.", options: ["cook", "read", "sleep"], correct: "cook" },
+                    { q: "They ___ high.", options: ["jump", "drink", "ride"], correct: "jump" },
+                    { q: "I ___ to music.", options: ["listen", "learn", "draw"], correct: "listen" },
+                    { q: "You ___ English.", options: ["learn", "cook", "run"], correct: "learn" },
+                    { q: "We ___ water.", options: ["drink", "sing", "listen"], correct: "drink" },
+                    { q: "They ___ now.", options: ["sleep", "jump", "read"], correct: "sleep" }
+                ]
+            },
+            ex4: {
+                title: "4. Вставь глагол (с -s)", desc: "Подбери глагол с окончанием", type: "quiz",
+                prompt: "Переведи: '{q}'. Почему здесь нужно -s?",
+                items: [
+                    { q: "He ___ a book.", options: ["reads", "cooks", "jumps"], correct: "reads" },
+                    { q: "She ___ a bike.", options: ["rides", "sleeps", "listens"], correct: "rides" },
+                    { q: "It ___ fast.", options: ["runs", "reads", "drinks"], correct: "runs" },
+                    { q: "He ___ well.", options: ["sings", "draws", "swims"], correct: "sings" },
+                    { q: "She ___ in the pool.", options: ["swims", "jumps", "cooks"], correct: "swims" },
+                    { q: "It ___ high.", options: ["jumps", "drinks", "rides"], correct: "jumps" },
+                    { q: "He ___ a circle.", options: ["draws", "listens", "runs"], correct: "draws" },
+                    { q: "She ___ rice.", options: ["cooks", "reads", "sleeps"], correct: "cooks" },
+                    { q: "It ___ to music.", options: ["listens", "learns", "draws"], correct: "listens" },
+                    { q: "He ___ English.", options: ["learns", "cooks", "runs"], correct: "learns" },
+                    { q: "She ___ water.", options: ["drinks", "sings", "listens"], correct: "drinks" },
+                    { q: "It ___ now.", options: ["sleeps", "jumps", "reads"], correct: "sleeps" }
+                ]
+            },
+            ex5: {
+                title: "5. Соедини половинки", desc: "Подбери верное продолжение", type: "quiz",
+                prompt: "Почему к '{q}' подходит именно '{correct}'?",
+                items: [
+                    { q: "I ...", options: ["read a book.", "reads a book.", "jumps high."], correct: "read a book." },
+                    { q: "He ...", options: ["reads a book.", "read a book.", "cook rice."], correct: "reads a book." },
+                    { q: "We ...", options: ["swim together.", "swims together.", "draws a circle."], correct: "swim together." },
+                    { q: "She ...", options: ["swims well.", "swim well.", "run fast."], correct: "swims well." },
+                    { q: "They ...", options: ["sing well.", "sings well.", "cooks rice."], correct: "sing well." },
+                    { q: "The rabbit ...", options: ["runs fast.", "run fast.", "sing well."], correct: "runs fast." },
+                    { q: "You ...", options: ["draw a circle.", "draws a circle.", "jumps high."], correct: "draw a circle." },
+                    { q: "The girl ...", options: ["draws a circle.", "draw a circle.", "cook rice."], correct: "draws a circle." },
+                    { q: "My parents ...", options: ["cook rice.", "cooks rice.", "swims well."], correct: "cook rice." },
+                    { q: "My mother ...", options: ["cooks rice.", "cook rice.", "swim together."], correct: "cooks rice." },
+                    { q: "Children ...", options: ["jump high.", "jumps high.", "reads a book."], correct: "jump high." },
+                    { q: "The frog ...", options: ["jumps high.", "jump high.", "read a book."], correct: "jumps high." }
+                ]
+            },
+            ex6: {
+                title: "6. Переделай с HE", desc: "Флешкарточки: переверни и проверь", type: "flashcard",
+                prompt: "",
+                items: [
+                    { front: "I read a book.", back: "He reads a book." },
+                    { front: "I ride a bike.", back: "He rides a bike." },
+                    { front: "I run fast.", back: "He runs fast." },
+                    { front: "I sing well.", back: "He sings well." },
+                    { front: "I swim well.", back: "He swims well." },
+                    { front: "I draw a circle.", back: "He draws a circle." },
+                    { front: "I cook rice.", back: "He cooks rice." },
+                    { front: "I jump high.", back: "He jumps high." },
+                    { front: "I walk here.", back: "He walks here." },
+                    { front: "I talk loudly.", back: "He talks loudly." },
+                    { front: "I eat ice cream.", back: "He eats ice cream." },
+                    { front: "I drink water.", back: "He drinks water." }
+                ]
+            },
+            ex7: {
+                title: "7. Переделай с THEY", desc: "Флешкарточки: переверни и проверь", type: "flashcard",
+                items: [
+                    { front: "She reads a book.", back: "They read a book." },
+                    { front: "She rides a bike.", back: "They ride a bike." },
+                    { front: "She runs fast.", back: "They run fast." },
+                    { front: "She sings well.", back: "They sing well." },
+                    { front: "She swims well.", back: "They swim well." },
+                    { front: "She draws a circle.", back: "They draw a circle." },
+                    { front: "She cooks rice.", back: "They cook rice." },
+                    { front: "She jumps high.", back: "They jump high." },
+                    { front: "She walks here.", back: "They walk here." },
+                    { front: "She talks loudly.", back: "They talk loudly." },
+                    { front: "She eats ice cream.", back: "They eat ice cream." },
+                    { front: "She drinks water.", back: "They drink water." }
+                ]
+            },
+            ex8: {
+                title: "8. Найди и исправь ошибку", desc: "Выбери правильный вариант", type: "quiz",
+                prompt: "Какая грамматическая ошибка была в предложении и почему '{correct}' правильно?",
+                items: [
+                    { q: "He run fast.", options: ["He runs fast.", "He run fasts."], correct: "He runs fast." },
+                    { q: "She sing well.", options: ["She sings well.", "She sing wells."], correct: "She sings well." },
+                    { q: "The rabbit jump high.", options: ["The rabbit jumps high.", "The rabbits jump high."], correct: "The rabbit jumps high." },
+                    { q: "My mother cook rice.", options: ["My mother cooks rice.", "My mothers cook rice."], correct: "My mother cooks rice." },
+                    { q: "The girl draw a circle.", options: ["The girl draws a circle.", "The girl draw a circles."], correct: "The girl draws a circle." },
+                    { q: "My brother ride a bike.", options: ["My brother rides a bike.", "My brothers ride a bike."], correct: "My brother rides a bike." },
+                    { q: "The fish swim well.", options: ["The fish swims well.", "The fishs swim well."], correct: "The fish swims well." },
+                    { q: "The monkey climb a tree.", options: ["The monkey climbs a tree.", "The monkeys climbs a tree."], correct: "The monkey climbs a tree." },
+                    { q: "The duck walk here.", options: ["The duck walks here.", "The duck walk heres."], correct: "The duck walks here." },
+                    { q: "The snake move slowly.", options: ["The snake moves slowly.", "The snakes move slowly."], correct: "The snake moves slowly." },
+                    { q: "The boy read a book.", options: ["The boy reads a book.", "The boys reads a book."], correct: "The boy reads a book." },
+                    { q: "It sleep now.", options: ["It sleeps now.", "Its sleep now."], correct: "It sleeps now." }
+                ]
+            },
+            ex9: {
+                title: "9. Подбери подлежащее", desc: "Кто выполняет действие?", type: "quiz",
+                prompt: "Объясни, почему мы ставим именно '{correct}' перед этим глаголом?",
+                items: [
+                    { q: "___ runs fast.", options: ["I", "He", "They"], correct: "He" },
+                    { q: "___ run fast.", options: ["She", "The rabbit", "We"], correct: "We" },
+                    { q: "___ sings well.", options: ["My sister", "My sisters", "You"], correct: "My sister" },
+                    { q: "___ sing well.", options: ["He", "They", "The parrot"], correct: "They" },
+                    { q: "___ cooks rice.", options: ["My mother", "My parents", "We"], correct: "My mother" },
+                    { q: "___ cook rice.", options: ["She", "My father", "Children"], correct: "Children" },
+                    { q: "___ jumps high.", options: ["Frogs", "The frog", "They"], correct: "The frog" },
+                    { q: "___ jump high.", options: ["It", "The rabbit", "Rabbits"], correct: "Rabbits" },
+                    { q: "___ reads a book.", options: ["She", "We", "They"], correct: "She" },
+                    { q: "___ read books.", options: ["He", "My brother", "My brothers"], correct: "My brothers" },
+                    { q: "___ drinks water.", options: ["The boy", "Boys", "I"], correct: "I" },
+                    { q: "___ drink water.", options: ["She", "The girl", "Girls"], correct: "Girls" }
+                ]
+            },
+            ex10: {
+                title: "10. Добавь -s, -es или ничего", desc: "Выбери верное окончание", type: "quiz",
+                prompt: "Почему мы выбрали форму '{correct}' в этом случае?",
+                items: [
+                    { q: "He ___ a book.", options: ["reads", "reades", "read"], correct: "reads" },
+                    { q: "I ___ a book.", options: ["reads", "reades", "read"], correct: "read" },
+                    { q: "She ___ her face.", options: ["washs", "washes", "wash"], correct: "washes" },
+                    { q: "We ___ our hands.", options: ["washs", "washes", "wash"], correct: "wash" },
+                    { q: "The monkey ___ the ball.", options: ["catchs", "catches", "catch"], correct: "catches" },
+                    { q: "Monkeys ___ the ball.", options: ["catchs", "catches", "catch"], correct: "catch" },
+                    { q: "My father ___ the chair.", options: ["fixs", "fixes", "fix"], correct: "fixes" },
+                    { q: "They ___ the chair.", options: ["fixs", "fixes", "fix"], correct: "fix" },
+                    { q: "The fox ___ there.", options: ["gos", "goes", "go"], correct: "goes" },
+                    { q: "Foxes ___ there.", options: ["gos", "goes", "go"], correct: "go" },
+                    { q: "She ___ it well.", options: ["dos", "does", "do"], correct: "does" },
+                    { q: "They ___ it well.", options: ["dos", "does", "do"], correct: "do" }
+                ]
+            },
+            ex11: {
+                title: "11. Один или много?", desc: "Животные", type: "quiz",
+                prompt: "Объясни правило для слова '{correct}' в этой ситуации.",
+                items: [
+                    { q: "The rabbit ___ fast.", options: ["run", "runs"], correct: "runs" },
+                    { q: "Rabbits ___ fast.", options: ["run", "runs"], correct: "run" },
+                    { q: "The frog ___ high.", options: ["jump", "jumps"], correct: "jumps" },
+                    { q: "Frogs ___ high.", options: ["jump", "jumps"], correct: "jump" },
+                    { q: "The monkey ___ a tree.", options: ["climb", "climbs"], correct: "climbs" },
+                    { q: "Monkeys ___ trees.", options: ["climb", "climbs"], correct: "climb" },
+                    { q: "The duck ___ here.", options: ["walk", "walks"], correct: "walks" },
+                    { q: "Ducks ___ here.", options: ["walk", "walks"], correct: "walk" },
+                    { q: "The snake ___ slowly.", options: ["move", "moves"], correct: "moves" },
+                    { q: "Snakes ___ slowly.", options: ["move", "moves"], correct: "move" },
+                    { q: "The bear ___ fish.", options: ["eat", "eats"], correct: "eats" },
+                    { q: "Bears ___ fish.", options: ["eat", "eats"], correct: "eat" }
+                ]
+            },
+            ex12: {
+                title: "12. Семья", desc: "Один человек или несколько?", type: "quiz",
+                prompt: "Почему мы выбрали форму '{correct}' в этом случае?",
+                items: [
+                    { q: "My mother ___ rice.", options: ["cook", "cooks"], correct: "cooks" },
+                    { q: "My parents ___ rice.", options: ["cook", "cooks"], correct: "cook" },
+                    { q: "My father ___ the car.", options: ["wash", "washes"], correct: "washes" },
+                    { q: "My parents ___ the car.", options: ["wash", "washes"], correct: "wash" },
+                    { q: "My brother ___ a bike.", options: ["ride", "rides"], correct: "rides" },
+                    { q: "My brothers ___ bikes.", options: ["ride", "rides"], correct: "ride" },
+                    { q: "My sister ___ well.", options: ["sing", "sings"], correct: "sings" },
+                    { q: "My sisters ___ well.", options: ["sing", "sings"], correct: "sing" },
+                    { q: "My grandmother ___ slowly.", options: ["walk", "walks"], correct: "walks" },
+                    { q: "My grandparents ___ slowly.", options: ["walk", "walks"], correct: "walk" },
+                    { q: "The teacher ___ the answer.", options: ["say", "says"], correct: "says" },
+                    { q: "Teachers ___ the answer.", options: ["say", "says"], correct: "say" }
+                ]
+            },
+            ex13: {
+                title: "13. Собери предложение", desc: "Конструктор (Sentence Builder)", type: "builder",
+                prompt: "Опиши коротко правило порядка слов в утвердительном предложении в английском.",
+                items: [
+                    { q: "fast / runs / he", correct: "He runs fast." },
+                    { q: "well / sing / we", correct: "We sing well." },
+                    { q: "high / jumps / the frog", correct: "The frog jumps high." },
+                    { q: "high / jump / frogs", correct: "Frogs jump high." },
+                    { q: "rice / cooks / my mother", correct: "My mother cooks rice." },
+                    { q: "rice / cook / my parents", correct: "My parents cook rice." },
+                    { q: "the chair / fixes / my father", correct: "My father fixes the chair." },
+                    { q: "the chair / fix / they", correct: "They fix the chair." },
+                    { q: "there / goes / she", correct: "She goes there." },
+                    { q: "there / go / we", correct: "We go there." },
+                    { q: "the ball / catches / the monkey", correct: "The monkey catches the ball." },
+                    { q: "the ball / catch / monkeys", correct: "Monkeys catch the ball." }
+                ]
+            },
+            ex14: {
+                title: "14. Два пропуска", desc: "Подбери верную пару", type: "quiz",
+                prompt: "Объясни, почему первая часть глагола такая, а вторая - такая в предложении '{q}'?",
+                items: [
+                    { q: "I ___ fast, but he ___ slowly.", options: ["run / walks", "runs / walk", "run / walk"], correct: "run / walks" },
+                    { q: "We ___ well, but she ___ very well.", options: ["sing / sings", "sings / sing", "sing / sing"], correct: "sing / sings" },
+                    { q: "They ___ books, but he ___ one book.", options: ["read / reads", "reads / read", "read / read"], correct: "read / reads" },
+                    { q: "You ___ a circle, but she ___ a face.", options: ["draw / draws", "draws / draw", "draw / draw"], correct: "draw / draws" },
+                    { q: "Rabbits ___ high, but the rabbit ___ low.", options: ["jump / jumps", "jumps / jump", "jump / jump"], correct: "jump / jumps" },
+                    { q: "My parents ___ rice, but my mother ___ soup.", options: ["cook / cooks", "cooks / cook", "cook / cook"], correct: "cook / cooks" },
+                    { q: "Frogs ___ high, but the frog ___ slowly.", options: ["jump / walks", "jumps / walk", "jump / walk"], correct: "jump / walks" },
+                    { q: "Children ___ loudly, but the teacher ___ quietly.", options: ["talk / talks", "talks / talk", "talk / talk"], correct: "talk / talks" },
+                    { q: "Foxes ___ there, but the fox ___ here.", options: ["go / goes", "goes / go", "go / go"], correct: "go / goes" },
+                    { q: "We ___ the ball, but the monkey ___ the ball.", options: ["catch / catches", "catches / catch", "catch / catch"], correct: "catch / catches" },
+                    { q: "They ___ the chair, but my father ___ the chair.", options: ["fix / fixes", "fixes / fix", "fix / fix"], correct: "fix / fixes" },
+                    { q: "I ___ my face, but she ___ her face.", options: ["wash / washes", "washes / wash", "wash / wash"], correct: "wash / washes" }
+                ]
+            },
+            ex15: {
+                title: "15. Верно / Неверно (Yes/No)", desc: "Правильно ли построено?", type: "binary",
+                prompt: "Предложение '{q}'. Это {correct}. Объясни почему.",
+                options: ["Yes (Верно)", "No (Ошибка)"],
+                items: [
+                    { q: "He runs fast.", correct: 0 }, { q: "She sing well.", correct: 1 },
+                    { q: "I read a book.", correct: 0 }, { q: "We jumps high.", correct: 1 },
+                    { q: "The rabbit jumps high.", correct: 0 }, { q: "Rabbits run fast.", correct: 0 },
+                    { q: "My mother cook rice.", correct: 1 }, { q: "My parents cook rice.", correct: 0 },
+                    { q: "The frog jumps high.", correct: 0 }, { q: "Frogs jumps high.", correct: 1 },
+                    { q: "The teacher says the answer.", correct: 0 }, { q: "Teachers say the answer.", correct: 0 }
+                ]
+            },
+            ex16: {
+                title: "16. Мини-ситуации", desc: "Подставь глагол в текст", type: "quiz",
+                prompt: "Объясни выбор формы '{correct}' в данном контексте.",
+                items: [
+                    { q: "Look! He ___ a circle.", options: ["draw", "draws"], correct: "draws" },
+                    { q: "Look! They ___ circles.", options: ["draw", "draws"], correct: "draw" },
+                    { q: "She is in the kitchen. She ___ rice.", options: ["cook", "cooks"], correct: "cooks" },
+                    { q: "We are in the kitchen. We ___ rice.", options: ["cook", "cooks"], correct: "cook" },
+                    { q: "The frog is on the stone. It ___ high.", options: ["jump", "jumps"], correct: "jumps" },
+                    { q: "Frogs are on the stones. They ___ high.", options: ["jump", "jumps"], correct: "jump" },
+                    { q: "My brother has a bike. He ___ a bike.", options: ["ride", "rides"], correct: "rides" },
+                    { q: "My brothers have bikes. They ___ bikes.", options: ["ride", "rides"], correct: "ride" },
+                    { q: "The monkey has a ball. It ___ the ball.", options: ["catch", "catches"], correct: "catches" },
+                    { q: "Monkeys have balls. They ___ the balls.", options: ["catch", "catches"], correct: "catch" },
+                    { q: "My father has a car. He ___ the car.", options: ["wash", "washes"], correct: "washes" },
+                    { q: "My parents have a car. They ___ the car.", options: ["wash", "washes"], correct: "wash" }
+                ]
+            },
+            ex17: {
+                title: "17. Выбери верное (с эмодзи)", desc: "Какое предложение без ошибки?", type: "quiz",
+                prompt: "Почему именно этот вариант ('{correct}') грамматически верный?",
+                items: [
+                    { q: "🐰 Один кролик", options: ["The rabbit run fast.", "The rabbit runs fast."], correct: "The rabbit runs fast." },
+                    { q: "🐰🐰 Много кроликов", options: ["Rabbits run fast.", "Rabbits runs fast."], correct: "Rabbits run fast." },
+                    { q: "🐸 Одна лягушка", options: ["The frog jumps high.", "The frog jump high."], correct: "The frog jumps high." },
+                    { q: "🐸🐸 Много лягушек", options: ["Frogs jumps high.", "Frogs jump high."], correct: "Frogs jump high." },
+                    { q: "👦 Один мальчик", options: ["The boy runs fast.", "The boy run fast."], correct: "The boy runs fast." },
+                    { q: "👦👦 Много мальчиков", options: ["Boys runs fast.", "Boys run fast."], correct: "Boys run fast." },
+                    { q: "👩 Мама", options: ["My mother cooks rice.", "My mother cook rice."], correct: "My mother cooks rice." },
+                    { q: "👨‍👩‍👧 Родители", options: ["My parents cooks rice.", "My parents cook rice."], correct: "My parents cook rice." },
+                    { q: "🐒 Одна обезьяна", options: ["The monkey catches the ball.", "The monkey catch the ball."], correct: "The monkey catches the ball." },
+                    { q: "🐒🐒 Обезьяны", options: ["Monkeys catches the ball.", "Monkeys catch the ball."], correct: "Monkeys catch the ball." },
+                    { q: "👨 Папа", options: ["My father washes the car.", "My father wash the car."], correct: "My father washes the car." },
+                    { q: "👨‍👩‍👧‍👦 Родители", options: ["My parents washes the car.", "My parents wash the car."], correct: "My parents wash the car." }
+                ]
+            },
+            ex18: {
+                title: "18. Want to / wants to", desc: "Хотеть что-то сделать", type: "quiz",
+                prompt: "Объясни правило добавления -s к слову want в предложении: '{q}'",
+                items: [
+                    { q: "I ___ swim.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "He ___ swim.", options: ["want to", "wants to"], correct: "wants to" },
+                    { q: "We ___ run.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "She ___ run.", options: ["want to", "wants to"], correct: "wants to" },
+                    { q: "They ___ sing.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "The girl ___ sing.", options: ["want to", "wants to"], correct: "wants to" },
+                    { q: "You ___ draw.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "My brother ___ draw.", options: ["want to", "wants to"], correct: "wants to" },
+                    { q: "Parents ___ cook.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "My mother ___ cook.", options: ["want to", "wants to"], correct: "wants to" },
+                    { q: "Children ___ jump.", options: ["want to", "wants to"], correct: "want to" },
+                    { q: "The rabbit ___ jump.", options: ["want to", "wants to"], correct: "wants to" }
+                ]
+            },
+            ex19: {
+                title: "19. Найди НЕПРАВИЛЬНОЕ", desc: "Какое предложение с ошибкой?", type: "quiz",
+                prompt: "Почему предложение '{correct}' содержит грамматическую ошибку?",
+                items: [
+                    { q: "Какое предложение с ошибкой?", options: ["I run fast.", "He runs fast.", "She run fast."], correct: "She run fast." },
+                    { q: "Где ошибка?", options: ["We sing well.", "The girl sings well.", "They sings well."], correct: "They sings well." },
+                    { q: "Где ошибка?", options: ["The frog jumps high.", "Frogs jump high.", "The frog jump high."], correct: "The frog jump high." },
+                    { q: "Где ошибка?", options: ["My mother cooks rice.", "My parents cook rice.", "My mother cook rice."], correct: "My mother cook rice." },
+                    { q: "Где ошибка?", options: ["He washes his face.", "We wash our hands.", "She wash her face."], correct: "She wash her face." },
+                    { q: "Где ошибка?", options: ["The monkey catches the ball.", "Monkeys catch the ball.", "The monkey catch the ball."], correct: "The monkey catch the ball." },
+                    { q: "Где ошибка?", options: ["The boy fixes the chair.", "Boys fix the chair.", "Boys fixes the chair."], correct: "Boys fixes the chair." },
+                    { q: "Где ошибка?", options: ["She goes there.", "They go there.", "She go there."], correct: "She go there." },
+                    { q: "Где ошибка?", options: ["He does it well.", "We do it well.", "He do it well."], correct: "He do it well." },
+                    { q: "Где ошибка?", options: ["The rabbit jumps high.", "Rabbits jump high.", "Rabbits jumps high."], correct: "Rabbits jumps high." },
+                    { q: "Где ошибка?", options: ["My sister listens to music.", "My sisters listen to music.", "My sister listen to music."], correct: "My sister listen to music." },
+                    { q: "Где ошибка?", options: ["The snake moves slowly.", "Snakes move slowly.", "The snake move slowly."], correct: "The snake move slowly." }
+                ]
+            },
+            ex20: {
+                title: "20. Финальный микс", desc: "Смешанное упражнение", type: "quiz",
+                prompt: "Вспомни правило и объясни, почему мы выбрали '{correct}'.",
+                items: [
+                    { q: "He ___ fast. (run)", options: ["run", "runs"], correct: "runs" },
+                    { q: "They ___ fast. (run)", options: ["run", "runs"], correct: "run" },
+                    { q: "The girl ___ well. (sing)", options: ["sing", "sings"], correct: "sings" },
+                    { q: "Girls ___ well. (sing)", options: ["sing", "sings"], correct: "sing" },
+                    { q: "The frog ___ high. (jump)", options: ["jump", "jumps"], correct: "jumps" },
+                    { q: "Frogs ___ high. (jump)", options: ["jump", "jumps"], correct: "jump" },
+                    { q: "My father ___ the chair. (fix)", options: ["fix", "fixes"], correct: "fixes" },
+                    { q: "My parents ___ the chair. (fix)", options: ["fix", "fixes"], correct: "fix" },
+                    { q: "The monkey ___ the ball. (catch)", options: ["catch", "catches"], correct: "catches" },
+                    { q: "Monkeys ___ the ball. (catch)", options: ["catch", "catches"], correct: "catch" },
+                    { q: "She ___ there. (go)", options: ["go", "goes"], correct: "goes" },
+                    { q: "We ___ there. (go)", options: ["go", "goes"], correct: "go" }
+                ]
+            }
+        };
+
+        // Состояние
+        let currentExId = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+        
+        // Переменные для Sentence Builder
+        let builderAvailable = [];
+        let builderAnswer = [];
+
+        const elMainMenu = document.getElementById('main-menu');
+        const elTheoryScreen = document.getElementById('theory-screen');
+        const elQuizScreen = document.getElementById('quiz-screen');
+        const elResultScreen = document.getElementById('result-screen');
+        const elDynamicContent = document.getElementById('dynamic-quiz-content');
+        const elAiExplanation = document.getElementById('ai-explanation');
+        const elActionArea = document.getElementById('action-area');
+        const elProgressText = document.getElementById('progress-text');
+        const elScoreText = document.getElementById('score-text');
+        const elScoreContainer = document.getElementById('score-container');
+        const elResumeContainer = document.getElementById('resume-container');
+        const elMenuGrid = document.getElementById('menu-grid');
+
+        window.onload = function() {
+            renderMainMenu();
+            updateResumeButton();
+        };
+
+        // Вспомогательная функция для API вызовов с повторами
+        async function fetchWithBackoff(url, payload, retries = 3) {
+            const delays = [1000, 2000, 4000];
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, { 
+                        method: 'POST', 
+                        headers: { 'Content-Type': 'application/json' }, 
+                        body: JSON.stringify(payload) 
+                    });
+                    if (!response.ok) throw new Error(`HTTP error!`);
+                    return await response.json();
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        /* --- ИИ ФИЧА 1: Генератор викторин на любую тему --- */
+        async function generateCustomQuiz() {
+            const topicInput = document.getElementById('custom-topic');
+            const topic = topicInput.value.trim();
+            const errorDiv = document.getElementById('custom-quiz-error');
+            
+            if(!topic) {
+                topicInput.placeholder = "Сначала введи тему!";
+                topicInput.classList.add('border-rose-500');
+                setTimeout(() => topicInput.classList.remove('border-rose-500'), 1500);
+                return;
+            }
+            
+            const btn = document.getElementById('custom-generate-btn');
+            const origHtml = btn.innerHTML;
+            btn.innerHTML = `<span class="ai-loading">✨</span> Генерируем магию...`;
+            btn.disabled = true;
+            errorDiv.classList.add('hidden');
+
+            const schema = {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: {
+                        q: { type: "STRING", description: "English sentence with a blank '___'." },
+                        options: { type: "ARRAY", items: { type: "STRING" }, description: "Array of exactly 2 verb options (e.g. ['fly', 'flies'])." },
+                        correct: { type: "STRING", description: "The correct verb option." }
+                    },
+                    required: ["q", "options", "correct"]
+                }
+            };
+
+            const prompt = `Create a fun English grammar quiz (5 questions) about the topic: "${topic}". The grammar focus MUST be Present Simple (adding -s or -es for he/she/it). Return valid JSON matching the schema.`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: schema
+                    }
+                };
+                
+                const result = await fetchWithBackoff(url, payload);
+                const text = result.candidates[0].content.parts[0].text;
+                const items = JSON.parse(text);
+
+                // Регистрируем динамическую категорию
+                db['custom_ai'] = {
+                    title: `✨ Тема: ${topic}`,
+                    desc: "Сгенерировано нейросетью",
+                    type: "quiz",
+                    prompt: "Объясни почему '{correct}' правильно в: '{q}'",
+                    items: items
+                };
+                
+                btn.innerHTML = origHtml;
+                btn.disabled = false;
+                topicInput.value = '';
+                
+                startCategory('custom_ai');
+            } catch(e) {
+                btn.innerHTML = `❌ Ошибка`;
+                errorDiv.innerText = "ИИ устал или нет связи. Попробуй еще раз!";
+                errorDiv.classList.remove('hidden');
+                setTimeout(() => { btn.innerHTML = origHtml; btn.disabled = false; }, 2000);
+            }
+        }
+
+        /* --- ИИ ФИЧА 2: Text-to-Speech (Произношение) --- */
+        function pcmToWav(pcmData, sampleRate) {
+            const pcmArray = new Int16Array(pcmData);
+            const wavBuffer = new ArrayBuffer(44 + pcmArray.length * 2);
+            const view = new DataView(wavBuffer);
+            
+            const writeString = (view, offset, string) => {
+                for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+            };
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcmArray.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcmArray.length * 2, true);
+            
+            let offset = 44;
+            for (let i = 0; i < pcmArray.length; i++) {
+                view.setInt16(offset, pcmArray[i], true);
+                offset += 2;
+            }
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        async function speakText(text, btnElement) {
+            const originalText = btnElement.innerHTML;
+            btnElement.innerHTML = `<span class="ai-loading">✨</span> 🔊 Загрузка...`;
+            btnElement.disabled = true;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: text }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+                    }
+                };
+                
+                const result = await fetchWithBackoff(url, payload);
+                const inlineData = result.candidates[0].content.parts[0].inlineData;
+                const base64Str = inlineData.data;
+                
+                const binaryString = window.atob(base64Str);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                
+                // Mime type shows sample rate, usually 24000 for this model
+                const wavBlob = pcmToWav(bytes.buffer, 24000);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                const audio = new Audio(audioUrl);
+                audio.play();
+
+                btnElement.innerHTML = `✨ 🔊 Слушать`;
+                btnElement.disabled = false;
+            } catch (e) {
+                btnElement.innerHTML = `❌ Ошибка`;
+                setTimeout(() => { btnElement.innerHTML = originalText; btnElement.disabled = false; }, 2000);
+            }
+        }
+
+        function renderMainMenu() {
+            elMenuGrid.innerHTML = '';
+            for (let key in db) {
+                if(key === 'custom_ai') continue; // Не рендерим кастомную категорию в общем списке
+                const ex = db[key];
+                
+                // Иконки в зависимости от типа
+                let icon = "📝";
+                if(ex.type === "binary") icon = "⚖️";
+                if(ex.type === "builder") icon = "🧩";
+                if(ex.type === "flashcard") icon = "🗂️";
+
+                const card = document.createElement('div');
+                card.className = 'menu-card rounded-3xl p-6 flex flex-col';
+                card.onclick = () => startCategory(key);
+                card.innerHTML = `
+                    <span class="text-4xl mb-3 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">${icon}</span>
+                    <h3 class="text-xl text-cyan-300 mb-2 heading-font drop-shadow-md">${ex.title}</h3>
+                    <p class="text-gray-400 text-sm font-medium">${ex.desc}</p>
+                `;
+                elMenuGrid.appendChild(card);
+            }
+        }
+
+        function saveProgress() {
+            if (!currentExId) return;
+            const progress = {
+                exId: currentExId,
+                questions: currentQuestions,
+                index: currentIndex,
+                score: score,
+                customData: currentExId === 'custom_ai' ? db['custom_ai'] : null
+            };
+            localStorage.setItem('ps_quiz_progress', JSON.stringify(progress));
+            updateResumeButton();
+        }
+
+        function resumeProgress() {
+            const saved = localStorage.getItem('ps_quiz_progress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentExId = data.exId;
+                currentQuestions = data.questions;
+                currentIndex = data.index;
+                score = data.score;
+                if(data.customData) {
+                    db['custom_ai'] = data.customData;
+                }
+                showScreen(elQuizScreen);
+                renderQuestion();
+            }
+        }
+
+        function resetProgress() {
+            if (confirm('Сбросить прогресс и начать заново?')) {
+                localStorage.removeItem('ps_quiz_progress');
+                updateResumeButton();
+                showMainMenu();
+            }
+        }
+
+        function updateResumeButton() {
+            if (localStorage.getItem('ps_quiz_progress')) {
+                elResumeContainer.classList.remove('hidden');
+            } else {
+                elResumeContainer.classList.add('hidden');
+            }
+        }
+
+        function showScreen(screenEl) {
+            [elMainMenu, elTheoryScreen, elQuizScreen, elResultScreen].forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            screenEl.classList.remove('hidden');
+            screenEl.classList.add('flex');
+        }
+
+        function showMainMenu() {
+            showScreen(elMainMenu);
+            updateResumeButton();
+        }
+
+        function showTheory() {
+            showScreen(elTheoryScreen);
+        }
+
+        /* --- Скачивание приложения --- */
+        function downloadApp() {
+            // Клонируем документ, чтобы не испортить текущий вид пользователю
+            const clone = document.documentElement.cloneNode(true);
+            
+            // В скачанном файле по умолчанию всегда должно быть открыто Главное Меню
+            clone.querySelector('#main-menu').className = "flex flex-col flex-grow";
+            clone.querySelector('#theory-screen').className = "hidden flex-col flex-grow";
+            clone.querySelector('#quiz-screen').className = "hidden flex-col flex-grow";
+            clone.querySelector('#result-screen').className = "hidden flex-col items-center justify-center flex-grow text-center text-white drop-shadow-md py-10";
+            
+            // Очищаем динамические контейнеры викторины, чтобы файл был "чистым"
+            const dynContent = clone.querySelector('#dynamic-quiz-content');
+            if(dynContent) dynContent.innerHTML = "";
+            const action = clone.querySelector('#action-area');
+            if(action) action.innerHTML = "";
+            const aiExpl = clone.querySelector('#ai-explanation');
+            if(aiExpl) aiExpl.innerHTML = "";
+            
+            const htmlContent = "<!DOCTYPE html>\n<html lang=\"ru\">\n" + clone.innerHTML + "\n</html>";
+            const blob = new Blob([htmlContent], { type: "text/html" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "English_Tutor_Neon.html";
+            a.click();
+        }
+
+        function startCategory(key) {
+            currentExId = key;
+            const exData = db[key];
+            
+            // Клонируем и перемешиваем вопросы
+            currentQuestions = [...exData.items].sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            score = 0;
+            
+            saveProgress();
+            showScreen(elQuizScreen);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const exData = db[currentExId];
+            const qData = currentQuestions[currentIndex];
+            isAnswered = false;
+
+            elProgressText.innerText = `Вопрос ${currentIndex + 1} из ${currentQuestions.length}`;
+            elScoreText.innerText = score;
+            
+            // Прячем очки для флешкарт
+            elScoreContainer.style.visibility = exData.type === 'flashcard' ? 'hidden' : 'visible';
+            
+            elDynamicContent.innerHTML = '';
+            elAiExplanation.classList.add('hidden');
+            elAiExplanation.innerHTML = '';
+            elActionArea.innerHTML = '';
+
+            // Отрисовка в зависимости от типа механики
+            if (exData.type === 'quiz') {
+                renderQuizUI(exData, qData);
+            } else if (exData.type === 'binary') {
+                renderBinaryUI(exData, qData);
+            } else if (exData.type === 'flashcard') {
+                renderFlashcardUI(exData, qData);
+            } else if (exData.type === 'builder') {
+                renderBuilderUI(exData, qData);
+            }
+            
+            saveProgress();
+        }
+
+        /* --- UI: Quiz (Выбор из вариантов) --- */
+        function renderQuizUI(exData, qData) {
+            const header = document.createElement('div');
+            header.className = "bg-gray-800/40 rounded-[2rem] p-8 w-full mb-8 text-center shadow-[0_0_20px_rgba(168,85,247,0.15)] border border-purple-500/30";
+            header.innerHTML = `
+                <p class="text-sm text-cyan-400 font-extrabold uppercase tracking-wider mb-4">${exData.title}</p>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight heading-font">${qData.q}</h2>
+            `;
+            elDynamicContent.appendChild(header);
+
+            const optsContainer = document.createElement('div');
+            optsContainer.className = "grid grid-cols-1 md:grid-cols-2 gap-4 w-full";
+            
+            const shuffledOpts = [...qData.options].sort(() => Math.random() - 0.5);
+            
+            shuffledOpts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn bg-gray-900/60 text-white text-xl font-bold py-5 px-6 rounded-2xl w-full text-center shadow-md heading-font border border-gray-700 neon-border';
+                btn.innerText = opt;
+                btn.onclick = () => handleStandardAnswer(opt, btn, qData.correct, optsContainer);
+                optsContainer.appendChild(btn);
+            });
+            elDynamicContent.appendChild(optsContainer);
+        }
+
+        /* --- UI: Binary (Две большие кнопки - Да/Нет, А/Б) --- */
+        function renderBinaryUI(exData, qData) {
+            const header = document.createElement('div');
+            header.className = "bg-gray-800/40 rounded-[2rem] p-8 w-full mb-8 text-center shadow-[0_0_20px_rgba(168,85,247,0.15)] border border-purple-500/30";
+            header.innerHTML = `
+                <p class="text-sm text-cyan-400 font-extrabold uppercase tracking-wider mb-4">${exData.title}</p>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-400 leading-tight heading-font">${qData.q}</h2>
+            `;
+            elDynamicContent.appendChild(header);
+
+            const optsContainer = document.createElement('div');
+            optsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl mx-auto";
+            
+            exData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn bg-purple-900/40 text-purple-200 border-2 border-purple-500/60 hover:border-cyan-400 text-2xl font-bold py-8 px-6 rounded-3xl w-full text-center shadow-[0_0_15px_rgba(168,85,247,0.2)] heading-font neon-border';
+                btn.innerText = opt;
+                btn.onclick = () => handleStandardAnswer(idx, btn, qData.correct, optsContainer, exData.options[qData.correct]);
+                optsContainer.appendChild(btn);
+            });
+            elDynamicContent.appendChild(optsContainer);
+        }
+
+        /* --- UI: Flashcard (Карточки) --- */
+        function renderFlashcardUI(exData, qData) {
+            const title = document.createElement('p');
+            title.className = "text-sm text-cyan-400 font-extrabold uppercase tracking-wider mb-8 drop-shadow-md";
+            title.innerText = exData.title;
+            elDynamicContent.appendChild(title);
+
+            const container = document.createElement('div');
+            container.className = "flashcard-container max-w-md";
+            
+            const card = document.createElement('div');
+            card.className = "flashcard";
+            card.id = "current-flashcard";
+            
+            const safePhrase = qData.back.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            
+            card.innerHTML = `
+                <div class="flashcard-face flashcard-front">
+                    <span class="text-purple-300 font-bold mb-4 uppercase tracking-widest text-sm">Переведи / Измени</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white heading-font">${qData.front}</h2>
+                    <span class="text-cyan-400 mt-8 text-sm animate-pulse border border-cyan-500/50 px-4 py-2 rounded-full">Кликни, чтобы перевернуть</span>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                    <span class="text-cyan-200 font-bold mb-4 uppercase tracking-widest text-sm">Правильный ответ</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white heading-font mb-4 drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">${qData.back}</h2>
+                </div>
+            `;
+            
+            card.onclick = () => {
+                card.classList.toggle('flipped');
+                if(card.classList.contains('flipped') && !isAnswered) {
+                    isAnswered = true;
+                    elActionArea.innerHTML = `
+                        <button onclick="speakText('${safePhrase}', this)" class="text-cyan-200 border-2 border-cyan-500 bg-cyan-600/20 hover:bg-cyan-600/40 px-6 py-4 rounded-xl font-bold text-xl neon-border shadow-[0_0_15px_rgba(6,182,212,0.3)] flex items-center gap-2 mt-8">
+                            ✨ 🔊 Слушать
+                        </button>
+                        <button onclick="nextQuestion()" class="text-emerald-200 border-2 border-emerald-500 bg-emerald-600/20 hover:bg-emerald-600/40 px-10 py-4 rounded-xl font-bold text-xl neon-border shadow-[0_0_15px_rgba(16,185,129,0.3)] flex items-center gap-2 heading-font mt-8">
+                            Далее ➡️
+                        </button>
+                    `;
+                }
+            };
+            
+            container.appendChild(card);
+            elDynamicContent.appendChild(container);
+        }
+
+        /* --- UI: Sentence Builder (Сборка предложений) --- */
+        function renderBuilderUI(exData, qData) {
+            builderAnswer = [];
+            let rawWords = qData.q.split('/').map(w => w.trim());
+            builderAvailable = [...rawWords].sort(() => Math.random() - 0.5);
+
+            const header = document.createElement('div');
+            header.className = "w-full text-center mb-6";
+            header.innerHTML = `<p class="text-sm text-cyan-400 font-extrabold uppercase tracking-wider mb-2">${exData.title}</p>`;
+            elDynamicContent.appendChild(header);
+
+            const answerZone = document.createElement('div');
+            answerZone.id = "builder-answer-zone";
+            answerZone.className = "min-h-[100px] w-full max-w-3xl bg-gray-900/60 border-2 border-dashed border-cyan-500/50 rounded-3xl p-6 flex flex-wrap gap-3 items-center justify-center mb-8 shadow-inner transition-colors duration-300";
+            elDynamicContent.appendChild(answerZone);
+
+            const availableZone = document.createElement('div');
+            availableZone.id = "builder-available-zone";
+            availableZone.className = "w-full max-w-3xl flex flex-wrap gap-3 items-center justify-center";
+            elDynamicContent.appendChild(availableZone);
+
+            updateBuilderView();
+        }
+
+        function updateBuilderView() {
+            const answerZone = document.getElementById('builder-answer-zone');
+            const availableZone = document.getElementById('builder-available-zone');
+            if(!answerZone || !availableZone) return;
+
+            answerZone.innerHTML = '';
+            availableZone.innerHTML = '';
+            elActionArea.innerHTML = '';
+
+            if (builderAnswer.length === 0) {
+                answerZone.innerHTML = '<span class="text-gray-500 font-semibold text-lg">Кликай по словам внизу, чтобы собрать предложение</span>';
+            }
+
+            builderAnswer.forEach((word, idx) => {
+                const btn = document.createElement('button');
+                let displayWord = word;
+                if(idx === 0) displayWord = word.charAt(0).toUpperCase() + word.slice(1);
+                
+                btn.className = "word-chip bg-purple-600/80 text-white font-bold text-xl px-5 py-3 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.4)] border border-purple-400 heading-font";
+                btn.innerText = displayWord;
+                btn.onclick = () => { if(!isAnswered) moveWord(word, 'toAvailable'); };
+                answerZone.appendChild(btn);
+            });
+
+            builderAvailable.forEach((word) => {
+                const btn = document.createElement('button');
+                btn.className = "word-chip bg-gray-800 text-gray-200 font-bold text-xl px-5 py-3 rounded-xl shadow-md border border-cyan-500/30 heading-font hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(6,182,212,0.3)]";
+                btn.innerText = word.toLowerCase(); 
+                btn.onclick = () => { if(!isAnswered) moveWord(word, 'toAnswer'); };
+                availableZone.appendChild(btn);
+            });
+
+            if (builderAvailable.length === 0 && !isAnswered) {
+                elActionArea.innerHTML = `
+                    <button onclick="checkBuilderAnswer()" class="text-emerald-200 border-2 border-emerald-500 bg-emerald-600/20 hover:bg-emerald-600/40 px-10 py-4 rounded-2xl font-bold text-xl neon-border shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center gap-2 heading-font">
+                        Проверить
+                    </button>
+                `;
+            }
+        }
+
+        function moveWord(word, direction) {
+            if (direction === 'toAnswer') {
+                const idx = builderAvailable.indexOf(word);
+                if(idx > -1) {
+                    builderAvailable.splice(idx, 1);
+                    builderAnswer.push(word);
+                }
+            } else {
+                const idx = builderAnswer.indexOf(word);
+                if(idx > -1) {
+                    builderAnswer.splice(idx, 1);
+                    builderAvailable.push(word);
+                }
+            }
+            updateBuilderView();
+        }
+
+        function checkBuilderAnswer() {
+            isAnswered = true;
+            const qData = currentQuestions[currentIndex];
+            
+            let userSentence = builderAnswer.join(' ');
+            userSentence = userSentence.charAt(0).toUpperCase() + userSentence.slice(1);
+            
+            const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/gi, '');
+            const isCorrect = normalize(userSentence) === normalize(qData.correct);
+
+            const answerZone = document.getElementById('builder-answer-zone');
+            
+            const safeQ = qData.correct.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const aiButtonHtml = `
+                <button id="ai-btn" onclick="getAIExplanation('${safeQ}', '${safeQ}')" class="text-purple-200 border border-purple-500 bg-purple-600/20 hover:bg-purple-600/40 px-5 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                    ✨ Объяснить
+                </button>
+                <button onclick="speakText('${safeQ}', this)" class="text-cyan-200 border border-cyan-500 bg-cyan-600/20 hover:bg-cyan-600/40 px-5 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                    ✨ 🔊 Слушать
+                </button>
+            `;
+
+            if (isCorrect) {
+                answerZone.classList.remove('border-cyan-500/50', 'bg-gray-900/60');
+                answerZone.classList.add('border-emerald-500', 'bg-emerald-900/30', 'shadow-[0_0_30px_rgba(16,185,129,0.2)]');
+                score++;
+                elScoreText.innerText = score;
+                
+                elActionArea.innerHTML = `
+                    ${aiButtonHtml}
+                    <button onclick="nextQuestion()" class="text-emerald-200 border-2 border-emerald-500 bg-emerald-600/20 hover:bg-emerald-600/40 px-8 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                        Далее ➡️
+                    </button>
+                `;
+            } else {
+                answerZone.classList.remove('border-cyan-500/50', 'bg-gray-900/60');
+                answerZone.classList.add('border-rose-500', 'bg-rose-900/30', 'shadow-[0_0_30px_rgba(225,29,72,0.2)]');
+                
+                elActionArea.innerHTML = `
+                    ${aiButtonHtml}
+                    <button onclick="retryBuilder()" class="text-amber-200 border border-amber-500 bg-amber-600/20 hover:bg-amber-600/40 px-8 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                        🔄 Попробовать снова
+                    </button>
+                `;
+            }
+            saveProgress();
+        }
+
+        function retryBuilder() {
+            isAnswered = false;
+            builderAvailable = [...builderAvailable, ...builderAnswer].sort(() => Math.random() - 0.5);
+            builderAnswer = [];
+            const answerZone = document.getElementById('builder-answer-zone');
+            answerZone.classList.remove('border-emerald-500', 'bg-emerald-900/30', 'shadow-[0_0_30px_rgba(16,185,129,0.2)]', 'border-rose-500', 'bg-rose-900/30', 'shadow-[0_0_30px_rgba(225,29,72,0.2)]');
+            answerZone.classList.add('border-cyan-500/50', 'bg-gray-900/60');
+            elAiExplanation.classList.add('hidden');
+            updateBuilderView();
+        }
+
+        /* --- Обработка стандартных ответов (Quiz / Binary) --- */
+        function handleStandardAnswer(selectedValue, btnElement, correctValue, container, strCorrectValue = null) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const isCorrect = selectedValue === correctValue;
+
+            const allBtns = container.querySelectorAll('button');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            const qData = currentQuestions[currentIndex];
+            const displayCorrect = strCorrectValue || correctValue;
+            const safeQ = (qData.q || "").replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const safeCorrect = String(displayCorrect).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+            let fullSentence = (qData.q || "").includes("___") 
+                ? (qData.q || "").replace("___", String(displayCorrect)) 
+                : (qData.q || "");
+            const safePhrase = fullSentence.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+            const aiButtonHtml = `
+                <button id="ai-btn" onclick="getAIExplanation('${safeQ}', '${safeCorrect}')" class="text-purple-200 border border-purple-500 bg-purple-600/20 hover:bg-purple-600/40 px-5 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                    ✨ Объяснить
+                </button>
+                <button onclick="speakText('${safePhrase}', this)" class="text-cyan-200 border border-cyan-500 bg-cyan-600/20 hover:bg-cyan-600/40 px-5 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                    ✨ 🔊 Слушать
+                </button>
+            `;
+
+            if (isCorrect) {
+                btnElement.classList.remove('opacity-50', 'bg-gray-900/60', 'bg-purple-900/40');
+                btnElement.classList.add('correct-answer', 'opacity-100');
+                score++;
+                elScoreText.innerText = score;
+                
+                elActionArea.innerHTML = `
+                    ${aiButtonHtml}
+                    <button onclick="nextQuestion()" class="text-emerald-200 border-2 border-emerald-500 bg-emerald-600/20 hover:bg-emerald-600/40 px-8 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                        Далее ➡️
+                    </button>
+                `;
+            } else {
+                btnElement.classList.remove('opacity-50', 'bg-gray-900/60', 'bg-purple-900/40');
+                btnElement.classList.add('wrong-answer', 'opacity-100');
+
+                allBtns.forEach(b => {
+                    if(b.innerText === String(displayCorrect)) {
+                        b.classList.remove('opacity-50');
+                        b.classList.add('correct-answer', 'opacity-100');
+                    }
+                });
+
+                elActionArea.innerHTML = `
+                    ${aiButtonHtml}
+                    <button onclick="retryQuestion()" class="text-amber-200 border border-amber-500 bg-amber-600/20 hover:bg-amber-600/40 px-8 py-3 rounded-xl font-bold text-lg neon-border flex items-center gap-2">
+                        🔄 Ещё раз
+                    </button>
+                `;
+            }
+            saveProgress();
+        }
+
+        /* --- ИИ ФИЧА 3: Объяснение Правил --- */
+        async function getAIExplanation(questionText, correctAns) {
+            const aiBtn = document.getElementById('ai-btn');
+            if (aiBtn) aiBtn.style.display = 'none';
+
+            elAiExplanation.classList.remove('hidden');
+            elAiExplanation.innerHTML = `<div class="flex items-center gap-3 font-medium"><span class="text-xl ai-loading">✨</span> <span>ИИ вспоминает правила...</span></div>`;
+
+            const exData = db[currentExId];
+            const rawTemplate = exData.prompt;
+            const promptContext = rawTemplate.replace('{q}', questionText).replace('{correct}', correctAns);
+
+            const prompt = `Ты позитивный репетитор английского. Тема: Present Simple (окончания -s/-es для he/she/it). Запрос ученика: "${promptContext}". Отвечай очень коротко (2-3 предложения), живо, с эмодзи. Главное выделяй тегами <b>. Не используй сложные термины.`;
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                
+                const result = await fetchWithBackoff(url, payload);
+                const responseText = result.candidates[0].content.parts[0].text;
+                
+                elAiExplanation.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl mt-1">✨</span>
+                        <div class="text-cyan-100">${responseText}</div>
+                    </div>
+                `;
+            } catch (error) {
+                elAiExplanation.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl mt-1 drop-shadow-[0_0_10px_rgba(225,29,72,0.8)]">❌</span>
+                        <div class="text-rose-200"><b>Ой!</b><br>Произошла ошибка сети. ИИ сейчас отдыхает, но ты справишься сама! 🌟</div>
+                    </div>
+                `;
+            }
+        }
+
+        /* --- Навигация --- */
+        function nextQuestion() { 
+            currentIndex++; 
+            renderQuestion(); 
+        }
+        
+        function retryQuestion() { 
+            renderQuestion(); 
+        }
+
+        function showResults() {
+            showScreen(elResultScreen);
+            localStorage.removeItem('ps_quiz_progress');
+            updateResumeButton();
+        }
+    </script>
+
+</body>
+</html>
